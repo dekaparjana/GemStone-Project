@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Gallery Refine - Anugrah Alam Indonesia</title>
+
+    <!-- Font Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- font cardo -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* BACKGROUND GLOBAL */
+      body {
+        font-family: "Poppins", sans-serif;
+        color: white;
+        background-color: #000;
+        position: relative;
+        min-height: 300vh;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("Assets/LandingPage/background landing.jpg") center
+          center / cover no-repeat;
+        background-attachment: local;
+        z-index: -1;
+        opacity: 0.5;
+      }
+
+      /* NAVBAR */
+      nav {
+        width: 100%;
+        background-color: #0d1220;
+        padding: 15px 100px;
+        position: fixed;
+        z-index: 100;
+      }
+
+      .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        background-color: #ffffff;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo img {
+        width: 100px;
+        height: auto;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 70px;
+      }
+
+      .nav-links a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 18px;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #5da6d0;
+      }
+
+      /* HAMBURGER MENU */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        cursor: pointer;
+        z-index: 101;
+      }
+
+      .hamburger span {
+        width: 100%;
+        height: 3px;
+        background-color: #fff;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+
+      /* Mobile Nav Overlay */
+      .mobile-nav-overlay {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 320px;
+        height: 100vh;
+        background-color: #0d1220;
+        z-index: 100;
+        transition: right 0.4s ease;
+        padding: 100px 30px 40px;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+        overflow-y: auto;
+      }
+
+      .mobile-nav-overlay.active {
+        right: 0;
+      }
+
+      .mobile-nav-overlay .nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        align-items: flex-start;
+      }
+
+      .mobile-nav-overlay .nav-links a {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .mobile-nav-overlay .nav-links a:hover,
+      .mobile-nav-overlay .nav-links a.active {
+        color: #5da6d0;
+      }
+
+      .mobile-contact-btn {
+        margin-top: 40px;
+      }
+
+      .mobile-contact-btn button {
+        background-color: #d9d9d9;
+        color: #000;
+        font-weight: 800;
+        font-size: 18px;
+        padding: 14px 40px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: block;
+        margin: 0 auto;
+        margin-top: 45vh;
+      }
+
+      .mobile-contact-btn button:hover {
+        background-color: #bfbfbf;
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 30px;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .cardo {
+        font-family: "Cardo", serif;
+      }
+
+      /* HERO SECTION */
+      .hero-section {
+        position: relative;
+        min-height: 100vh;
+        background: url("Assets/AboutUs/background\ About.jpg") center/cover
+          no-repeat;
+        padding: 120px 20px 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.8) 0%,
+          rgba(0, 0, 0, 0.8) 50%,
+          rgba(0, 0, 0, 0.98) 100%
+        );
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        max-width: 1200px;
+        width: 100%;
+        gap: 100px;
+        margin-left: 15%;
+      }
+
+      .hero-text {
+        background: rgba(18, 19, 20, 0.7);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 50px 60px;
+        max-width: 500px;
+        height: 30vh;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        position: relative;
+      }
+
+      .hero-text h1 {
+        font-size: 4.5rem;
+        font-weight: 300;
+        margin-top: 40px;
+        margin-bottom: 12px;
+        letter-spacing: 1px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+      }
+
+      .hero-text p {
+        font-size: 1.5rem;
+        font-weight: 400;
+        opacity: 0.95;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      }
+
+      .hero-image {
+        width: 420px;
+        height: 380px;
+        background: url("Assets/GalleryRefined/jumbotron\ 1.png") center/contain
+          no-repeat;
+        background-position: center 60%;
+        border-radius: 28px;
+        filter: brightness(1.2) contrast(1.3) saturate(1.4);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-image::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        left: -20px;
+        right: -20px;
+        bottom: -20px;
+        background: radial-gradient(
+          circle at center,
+          rgba(100, 200, 255, 0.4) 0%,
+          transparent 55%
+        );
+        border-radius: 36px;
+        z-index: -1;
+        filter: blur(30px);
+        opacity: 0.9;
+      }
+
+      /* Crystal elements for mobile hero - hidden on desktop */
+      .left-crystal,
+      .right-crystal {
+        display: none;
+        position: absolute;
+        z-index: 4;
+        opacity: 0.8;
+        filter: drop-shadow(0 4px 8px rgba(255, 165, 0, 0.3));
+        transition: all 0.3s ease;
+      }
+
+      .left-crystal {
+        left: -40px;
+        top: 50%;
+        transform: translateY(-50%) rotate(-15deg);
+      }
+
+      .right-crystal {
+        right: -40px;
+        top: 50%;
+        transform: translateY(-50%) rotate(15deg);
+      }
+
+      .left-crystal img,
+      .right-crystal img {
+        width: 120px;
+        height: auto;
+      }
+
+      /* Glow effect for crystals
+      .crystal-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 165, 0, 0.3) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        z-index: 2;
+        opacity: 0.6;
+        animation: glow-pulse 2s ease-in-out infinite alternate;
+      } */
+
+      @keyframes glow-pulse {
+        0% {
+          opacity: 0.4;
+          transform: translate(-50%, -50%) scale(1);
+        }
+        100% {
+          opacity: 0.8;
+          transform: translate(-50%, -50%) scale(1.1);
+        }
+      }
+
+      /* OUR PRODUCT SECTION */
+      .product-section {
+        position: relative;
+        background: url("Assets/GalleryRAW/background\ gem\ 2.png") center/cover
+          no-repeat;
+        padding: 100px 20px 180px;
+        z-index: 2;
+      }
+
+      .product-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.95) 0%,
+          rgba(0, 0, 0, 0.8) 40%,
+          rgba(0, 0, 0, 0.8) 80%,
+          rgba(0, 0, 0, 0.95) 100%
+        );
+        z-index: 1;
+      }
+
+      .product-title {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        margin-bottom: 90px;
+      }
+
+      .product-title h2 {
+        font-size: 3.8rem;
+        font-weight: 300;
+        letter-spacing: 1.2px;
+      }
+
+      /* GRID PAIR */
+      .product-grid-pair {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 50px;
+        max-width: 1200px;
+        margin: 0 auto 100px;
+      }
+
+      /* CARD BESAR */
+      .product-card-large {
+        background: rgba(18, 19, 20, 0.5);
+        backdrop-filter: blur(10px);
+        border-radius: 40px;
+        padding: 60px 50px;
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+        transition: all 0.4s ease;
+        position: relative;
+      }
+
+      .product-card-large:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 35px 80px rgba(0, 0, 0, 0.9);
+      }
+
+      .product-image-large {
+        flex-shrink: 0;
+        width: 280px;
+        height: 340px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 20px 40px rgba(100, 200, 255, 0.4));
+        transition: transform 0.4s ease;
+        transform-origin: center;
+      }
+
+      .product-card-large:hover .product-image-large {
+        transform: scale(1.05);
+      }
+
+      .product-image-large img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 20px;
+      }
+
+      .product-content-large {
+        flex: 1;
+        text-align: left;
+        position: relative;
+        padding-bottom: 60px;
+      }
+
+      .product-content-large h3 {
+        font-size: 2.4rem;
+        font-weight: bold;
+        margin-bottom: 16px;
+        letter-spacing: 0.5px;
+      }
+
+      .product-content-large p {
+        font-size: 1.2rem;
+        color: #e0e0e0;
+        margin-bottom: 20px;
+        line-height: 1.7;
+        opacity: 0.9;
+      }
+
+      /* CARD KECIL */
+      .product-card-small {
+        background: rgba(18, 19, 20, 0.5);
+        backdrop-filter: blur(10px);
+        border-radius: 40px;
+        padding: 40px 35px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+        transition: all 0.4s ease;
+        position: relative;
+      }
+
+      .product-card-small:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 35px 80px rgba(0, 0, 0, 0.9);
+      }
+
+      .product-image-small {
+        width: 200px;
+        height: 260px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 20px 40px rgba(100, 200, 255, 0.4));
+        transition: transform 0.4s ease;
+        transform: rotate(var(--rotate, 0deg));
+        transform-origin: center;
+      }
+
+      .product-card-small:hover .product-image-small {
+        transform: rotate(var(--rotate, 0deg)) scale(1.05);
+      }
+
+      .product-image-small img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      .product-content-small {
+        text-align: center;
+        position: relative;
+        padding-bottom: 50px;
+        width: 100%;
+      }
+
+      .product-content-small h3 {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 25px;
+        letter-spacing: 0.5px;
+      }
+
+      /* TOMBOL READ MORE - POJOK KANAN BAWAH */
+      .read-more {
+        position: absolute;
+        right: 20px;
+        background: white;
+        color: #000;
+        font-weight: 600;
+        font-size: 1.05rem;
+        padding: 6px 20px;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .read-more:hover {
+        background: #f0f0f0;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      /* FOOTER */
+      footer {
+        background-color: #0d1220;
+        padding: 60px 80px 20px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+      }
+
+      .footer-left {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .footer-logo {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .footer-logo img {
+        width: 200px;
+        height: auto;
+      }
+
+      .footer-desc {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.6;
+        color: #ffffff;
+        margin: 20px 50px;
+      }
+
+      .footer-right {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        gap: 50px 120px;
+        align-items: start;
+      }
+
+      .footer-right ul {
+        list-style: none;
+      }
+
+      .footer-right li {
+        margin-bottom: 20px;
+      }
+
+      .footer-right a {
+        text-decoration: none;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 16px;
+        transition: color 0.3s ease;
+      }
+
+      .footer-right a:hover {
+        color: #5da6d0;
+      }
+
+      .contact-btn {
+        grid-column: span 2;
+        justify-self: end;
+        margin-top: 30px;
+      }
+
+      .contact-btn button {
+        background-color: #d9d9d9;
+        color: #000000;
+        font-weight: 800;
+        font-size: 22px;
+        border: none;
+        border-radius: 40px;
+        padding: 15px 60px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .contact-btn button:hover {
+        background-color: #bfbfbf;
+        transform: translateY(-2px);
+      }
+
+      .footer-divider {
+        border-top: 1px solid #ffffff;
+        margin-bottom: 15px;
+      }
+
+      .footer-bottom {
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-left: 65%;
+      }
+
+      /* POPUP */
+      .gem-popup-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      .gem-popup-overlay.active {
+        display: flex;
+      }
+
+      .gem-popup {
+        background: rgba(18, 19, 20, 0.75);
+        border-radius: 20px;
+        max-width: 900px;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        position: relative;
+      }
+
+      .popup-image {
+        flex: 1;
+        min-width: 300px;
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .popup-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .popup-content {
+        flex: 1.5;
+        padding: 40px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        color: white;
+      }
+
+      .popup-content h3 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #ffffff;
+      }
+
+      .popup-content p {
+        font-size: 15px;
+        line-height: 1.8;
+        color: #e0e0e0;
+        flex-grow: 1;
+      }
+
+      .popup-back-btn {
+        align-self: flex-end;
+        background-color: #ffffff;
+        color: #000;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 8px 24px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .popup-back-btn:hover {
+        background-color: #e0e0e0;
+        transform: translateY(-2px);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 992px) {
+        nav {
+          padding: 15px 40px;
+        }
+        .nav-links {
+          gap: 30px;
+        }
+        .product-grid-pair {
+          grid-template-columns: 1fr;
+          gap: 50px;
+        }
+        .product-card-large,
+        .product-card-small {
+          flex-direction: column;
+          text-align: center;
+          padding: 45px 35px;
+        }
+        .product-content-large,
+        .product-content-small {
+          text-align: center;
+          padding-bottom: 60px;
+        }
+        .read-more {
+          right: 50%;
+          transform: translateX(50%);
+          bottom: 20px;
+        }
+        .product-image-large,
+        .product-image-small {
+          transform: rotate(0) !important;
+        }
+        .product-card-large:hover .product-image-large,
+        .product-card-small:hover .product-image-small {
+          transform: scale(1.05) !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+        .nav-container .nav-links {
+          display: none;
+        }
+        nav {
+          padding: 15px 20px;
+        }
+        .nav-links {
+          gap: 30px;
+          font-size: 16px;
+        }
+        .product-title h2 {
+          font-size: 2.8rem;
+        }
+        .product-card-large {
+          padding: 40px 30px;
+        }
+        .product-card-small {
+          padding: 35px 25px;
+        }
+        .product-image-large {
+          width: 220px;
+          height: 280px;
+        }
+        .product-image-small {
+          width: 180px;
+          height: 230px;
+        }
+        .product-content-large h3 {
+          font-size: 1.9rem;
+        }
+        .product-content-small h3 {
+          font-size: 1.7rem;
+        }
+        .read-more {
+          padding: 10px 26px;
+          font-size: 1rem;
+          right: 50%;
+          transform: translateX(50%);
+        }
+        .gem-popup {
+          flex-direction: column;
+          max-width: 90%;
+        }
+        .popup-image {
+          margin: 15px;
+          min-width: auto;
+          height: 250px;
+        }
+        .popup-content {
+          padding: 25px 20px;
+        }
+        .popup-content h3 {
+          font-size: 24px;
+        }
+        .footer-container {
+          flex-direction: column;
+          gap: 30px;
+        }
+        .footer-left {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .footer-desc {
+          margin: 20px 0;
+        }
+        .footer-right {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          width: 100%;
+        }
+        .contact-btn {
+          grid-column: 1;
+          justify-self: center;
+          margin-top: 20px;
+        }
+        .footer-bottom {
+          margin-left: 0;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .product-title h2 {
+          font-size: 2.5rem;
+        }
+        .product-card-large,
+        .product-card-small {
+          padding: 30px 20px;
+        }
+        .product-image-large {
+          width: 180px;
+          height: 240px;
+        }
+        .product-image-small {
+          width: 150px;
+          height: 200px;
+        }
+        .product-content-large h3 {
+          font-size: 1.7rem;
+        }
+        .product-content-small h3 {
+          font-size: 1.5rem;
+        }
+        .read-more {
+          font-size: 0.9rem;
+          padding: 8px 20px;
+        }
+      }
+
+      /* ========== RESPONSIVE KHUSUS ≤425px - NAVBAR & FOOTER ========== */
+      @media (max-width: 425px) {
+        /* NAVBAR */
+        nav {
+          padding: 12px 15px;
+        }
+
+        .logo {
+          width: 50px;
+          height: 50px;
+        }
+
+        .logo img {
+          width: 75px;
+        }
+
+        .hamburger {
+          width: 28px;
+          height: 20px;
+          display: flex;
+        }
+
+        .hamburger span {
+          height: 2.5px;
+        }
+
+        /* Mobile menu */
+        .mobile-nav-overlay {
+          width: 75%;
+          max-width: 280px;
+          padding: 80px 20px 30px;
+        }
+
+        .mobile-nav-overlay .nav-links {
+          gap: 22px;
+        }
+
+        .mobile-nav-overlay .nav-links a {
+          font-size: 17px;
+        }
+
+        .mobile-contact-btn {
+          margin-top: 40px;
+        }
+
+        .mobile-contact-btn button {
+          font-size: 16px;
+          padding: 12px 35px;
+        }
+
+        /* HERO SECTION - RESPONSIVE ≤425px */
+        .hero-section {
+          padding: 120px 15px 60px;
+          min-height: 90vh;
+        }
+
+        .hero-content {
+          flex-direction: column;
+          gap: 40px;
+          margin-left: 0;
+          align-items: center;
+          justify-content: flex-start;
+          max-width: 100%;
+        }
+
+        .hero-text {
+          padding: 35px 25px;
+          max-width: 100%;
+          width: 100%;
+          text-align: center;
+          height: auto;
+          min-height: auto;
+        }
+
+        .hero-text h1 {
+          font-size: 3rem;
+          margin-top: 20px;
+          margin-bottom: 10px;
+        }
+
+        .hero-text p {
+          font-size: 1.3rem;
+        }
+
+        /* SEMBUNYIKAN GAMBAR GEM TENGAH */
+        .hero-image {
+          display: none;
+        }
+
+        /* TAMPILKAN CRYSTAL DI MOBILE */
+        .left-crystal,
+        .right-crystal {
+          display: block;
+        }
+
+        .left-crystal {
+          left: -25px;
+          top: 50%;
+          transform: translateY(-50%) rotate(-15deg);
+        }
+
+        .right-crystal {
+          right: -25px;
+          top: 50%;
+          transform: translateY(-50%) rotate(15deg);
+        }
+
+        .left-crystal img,
+        .right-crystal img {
+          width: 90px;
+          height: auto;
+        }
+
+        /* PRODUCT SECTION - RESPONSIVE ≤425px */
+        .product-section {
+          padding: 60px 15px 100px;
+        }
+
+        .product-title {
+          margin-bottom: 50px;
+        }
+
+        .product-title h2 {
+          font-size: 2.2rem;
+        }
+
+        .product-grid-pair {
+          gap: 35px;
+          margin-bottom: 60px;
+        }
+
+        .product-card-large,
+        .product-card-small {
+          padding: 30px 20px;
+          border-radius: 30px;
+        }
+
+        .product-image-large {
+          width: 160px;
+          height: 200px;
+        }
+
+        .product-image-small {
+          width: 140px;
+          height: 180px;
+        }
+
+        .product-content-large h3,
+        .product-content-small h3 {
+          font-size: 1.5rem;
+          margin-bottom: 15px;
+        }
+
+        .product-content-large p {
+          font-size: 0.95rem;
+          line-height: 1.6;
+        }
+
+        .product-content-large,
+        .product-content-small {
+          padding-bottom: 50px;
+        }
+
+        .read-more {
+          font-size: 0.85rem;
+          padding: 8px 18px;
+          right: 50%;
+          bottom: 15px;
+          transform: translateX(50%);
+        }
+
+        .read-more:hover {
+          background: #f0f0f0;
+          transform: translateX(50%) translateY(-3px);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* FOOTER - RESPONSIVE ≤425px */
+        footer {
+          padding: 40px 20px 20px;
+        }
+
+        .footer-container {
+          gap: 20px;
+        }
+
+        .footer-logo {
+          width: 90px;
+          height: 90px;
+        }
+
+        .footer-logo img {
+          width: 160px;
+        }
+
+        .footer-desc {
+          font-size: 13px;
+          margin: 15px 0;
+          text-align: center;
+        }
+
+        .footer-right {
+          gap: 15px;
+          width: 100%;
+        }
+
+        .footer-right a {
+          font-size: 15px;
+        }
+
+        .footer-right li {
+          margin-bottom: 15px;
+        }
+
+        .contact-btn button {
+          font-size: 18px;
+          padding: 12px 50px;
+        }
+
+        .footer-bottom {
+          font-size: 12px;
+        }
+
+        /* POPUP - RESPONSIVE ≤425px */
+        .gem-popup {
+          max-width: 95%;
+          margin: 10px;
+        }
+
+        .popup-image {
+          height: 200px;
+          margin: 10px;
+        }
+
+        .popup-content {
+          padding: 20px 15px;
+        }
+
+        .popup-content h3 {
+          font-size: 20px;
+          margin-bottom: 15px;
+        }
+
+        .popup-content p {
+          font-size: 14px;
+          line-height: 1.6;
+        }
+
+        .popup-back-btn {
+          font-size: 13px;
+          padding: 7px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header>
+      <nav>
+        <div class="nav-container">
+          <div class="logo">
+            <a href="index.html">
+              <img src="Assets/logo.png" alt="Logo" />
+            </a>
+          </div>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="GalleryRaw.html">Raw Gem</a></li>
+            <li><a href="GalleryRefine.html" class="active">Revine Gem</a></li>
+            <li><a href="AboutUs.html">About us</a></li>
+          </ul>
+          <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu Overlay -->
+      <div class="mobile-nav-overlay" id="mobileNav">
+        <div class="close-btn" id="closeBtn">&times;</div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="GalleryRaw.html">Raw Gem</a></li>
+          <li><a href="GalleryRefine.html" class="active">Revine Gem</a></li>
+          <li><a href="AboutUs.html">About us</a></li>
+        </ul>
+        <div class="mobile-contact-btn">
+          <button>Contact Us</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <!-- <div class="crystal-glow"></div> -->
+        <div class="hero-text">
+          <div class="left-crystal">
+            <img src="Assets/GalleryRefined/sub gem 2.png" alt="Left Crystal" />
+          </div>
+          <h1 class="cardo" style="font-weight: bold">GemStone</h1>
+          <p>Revine Materials</p>
+          <div class="right-crystal">
+            <img
+              src="Assets/GalleryRefined/sub gem 2.png"
+              alt="Right Crystal"
+            />
+          </div>
+        </div>
+        <div class="hero-image"></div>
+      </div>
+    </section>
+
+    <!-- OUR PRODUCT -->
+    <section class="product-section">
+      <div class="product-title">
+        <h2 style="font-weight: bold">Our Product</h2>
+      </div>
+
+      <!-- PAIR 1 -->
+      <div class="product-grid-pair">
+        <div class="product-card-large">
+          <div class="product-image-large">
+            <img src="Assets/GalleryRefined/sub gem 1.jpg" alt="Ruby Ring" />
+          </div>
+          <div class="product-content-large">
+            <h3>Ruby Solitaire</h3>
+            <p>
+              Cincin ruby 2 karat dengan sertifikat GIA. Dipoles sempurna untuk
+              kilau maksimal.
+            </p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+
+        <div class="product-card-small">
+          <div class="product-image-small" style="--rotate: 15deg">
+            <img
+              src="Assets/GalleryRefined/jumbotron 1.png"
+              alt="Sapphire Earring"
+            />
+          </div>
+          <div class="product-content-small">
+            <h3>Sapphire Stud</h3>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAIR 2 -->
+      <div class="product-grid-pair">
+        <div class="product-card-small">
+          <div class="product-image-small" style="--rotate: 15deg">
+            <img
+              src="Assets/GalleryRefined/sub gem 2.png"
+              alt="Emerald Pendant"
+            />
+          </div>
+          <div class="product-content-small">
+            <h3>Emerald Drop</h3>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+
+        <div class="product-card-large">
+          <div class="product-image-large">
+            <img
+              src="Assets/GalleryRefined/sub gem 3.jpg"
+              alt="Diamond Necklace"
+            />
+          </div>
+          <div class="product-content-large">
+            <h3>Diamond Tennis</h3>
+            <p>
+              Kalung berlian 5 karat, potongan brilian, warna D, kejernihan
+              VVS1.
+            </p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAIR 3 -->
+      <div class="product-grid-pair">
+        <div class="product-card-large">
+          <div class="product-image-large">
+            <img
+              src="Assets/GalleryRefined/sub gem 1.jpg"
+              alt="Amethyst Bracelet"
+            />
+          </div>
+          <div class="product-content-large">
+            <h3>Amethyst Charm</h3>
+            <p>
+              Gelang amethyst dengan emas 18K. Desain elegan untuk acara formal.
+            </p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+
+        <div class="product-card-small">
+          <div class="product-image-small" style="--rotate: 15deg">
+            <img src="Assets/GalleryRefined/jumbotron 1.png" alt="Topaz Ring" />
+          </div>
+          <div class="product-content-small">
+            <h3>Blue Topaz</h3>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-left">
+          <div class="footer-logo">
+            <img src="Assets/logoPutih.png" alt="Logo" />
+          </div>
+          <p class="footer-desc">Deskripsi mengenai perusahaan<br />Singkat</p>
+        </div>
+        <div class="footer-right">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="AboutUs.html">About Us</a></li>
+          </ul>
+          <ul>
+            <li><a href="GalleryRaw.html">Raw Gem</a></li>
+            <li><a href="GalleryRefine.html">Revine Gem</a></li>
+          </ul>
+          <div class="contact-btn">
+            <button>Contact Us</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        Anugrah alam nusantara. all rights reserved
+      </div>
+    </footer>
+
+    <!-- POPUP -->
+    <div id="gemPopup" class="gem-popup-overlay">
+      <div class="gem-popup">
+        <div class="popup-image">
+          <img id="popupImg" src="" alt="Gemstone" />
+        </div>
+        <div class="popup-content">
+          <h3 id="popupTitle">GemStone Name</h3>
+          <p id="popupDesc">Deskripsi lengkap akan muncul di sini.</p>
+          <button id="popupBackBtn" class="popup-back-btn">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Hamburger Menu
+        const hamburger = document.getElementById("hamburger");
+        const mobileNav = document.getElementById("mobileNav");
+        const closeBtn = document.getElementById("closeBtn");
+
+        hamburger.addEventListener("click", function () {
+          hamburger.classList.toggle("active");
+          mobileNav.classList.toggle("active");
+        });
+
+        closeBtn.addEventListener("click", function () {
+          hamburger.classList.remove("active");
+          mobileNav.classList.remove("active");
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener("click", function (e) {
+          if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+            hamburger.classList.remove("active");
+            mobileNav.classList.remove("active");
+          }
+        });
+
+        const popupOverlay = document.getElementById("gemPopup");
+        const popupImg = document.getElementById("popupImg");
+        const popupTitle = document.getElementById("popupTitle");
+        const popupDesc = document.getElementById("popupDesc");
+        const popupBackBtn = document.getElementById("popupBackBtn");
+
+        const gemData = [
+          {
+            title: "Ruby Solitaire",
+            desc: "Cincin ruby 2 karat dengan sertifikat GIA. Dipoles sempurna untuk kilau maksimal. Warna merah pigeon blood yang sangat langka.",
+          },
+          {
+            title: "Sapphire Stud",
+            desc: "Anting sapphire biru Ceylon 1.5 karat. Potongan oval, warna cornflower blue, kejernihan eye-clean.",
+          },
+          {
+            title: "Emerald Drop",
+            desc: "Liontin emerald Colombia 3 karat. Warna hijau zamrud intens, inklusi jardin alami, emas putih 18K.",
+          },
+          {
+            title: "Diamond Tennis",
+            desc: "Kalung berlian 5 karat, potongan brilian, warna D, kejernihan VVS1. Setiap batu dipilih tangan.",
+          },
+          {
+            title: "Amethyst Charm",
+            desc: "Gelang amethyst dengan emas 18K. Desain elegan untuk acara formal. Batu dipoles cabochon.",
+          },
+          {
+            title: "Blue Topaz",
+            desc: "Cincin topaz biru Swiss 4 karat. Potongan cushion, warna sky blue, setting platinum.",
+          },
+        ];
+
+        document.querySelectorAll(".read-more").forEach((btn, index) => {
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const data = gemData[index];
+            if (!data) return;
+
+            const img = this.closest(
+              ".product-card-large, .product-card-small"
+            ).querySelector("img");
+            popupImg.src = img.src;
+            popupTitle.textContent = data.title;
+            popupDesc.textContent = data.desc;
+
+            popupOverlay.classList.add("active");
+            document.body.style.overflow = "hidden";
+          });
+        });
+
+        popupBackBtn.addEventListener("click", closePopup);
+        popupOverlay.addEventListener("click", function (e) {
+          if (e.target === popupOverlay) closePopup();
+        });
+
+        function closePopup() {
+          popupOverlay.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && popupOverlay.classList.contains("active")) {
+            closePopup();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

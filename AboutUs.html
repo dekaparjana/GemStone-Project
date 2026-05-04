@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>About Us - Anugrah Alam Indonesia</title>
+
+    <!-- Font Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- font cardo -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* BACKGROUND GLOBAL */
+      body {
+        font-family: "Poppins", sans-serif;
+        color: white;
+        background-color: #000;
+        position: relative;
+        min-height: 300vh;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("Assets/LandingPage/background landing.jpg") center
+          center / cover no-repeat;
+        background-attachment: local;
+        z-index: -1;
+        opacity: 0.5;
+      }
+
+      /* NAVBAR */
+      nav {
+        width: 100%;
+        background-color: #0d1220;
+        padding: 15px 100px;
+        position: fixed;
+        z-index: 100;
+      }
+
+      .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        background-color: #ffffff;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo img {
+        width: 100px;
+        height: auto;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 70px;
+      }
+
+      .nav-links a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 18px;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #5da6d0;
+      }
+
+      /* HAMBURGER MENU */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        cursor: pointer;
+        z-index: 101;
+      }
+
+      .hamburger span {
+        width: 100%;
+        height: 3px;
+        background-color: #fff;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+
+      /* Mobile Nav Overlay */
+      .mobile-nav-overlay {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 320px;
+        height: 100vh;
+        background-color: #0d1220;
+        z-index: 100;
+        transition: right 0.4s ease;
+        padding: 100px 30px 40px;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+        overflow-y: auto;
+      }
+
+      .mobile-nav-overlay.active {
+        right: 0;
+      }
+
+      .mobile-nav-overlay .nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        align-items: flex-start;
+      }
+
+      .mobile-nav-overlay .nav-links a {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .mobile-nav-overlay .nav-links a:hover,
+      .mobile-nav-overlay .nav-links a.active {
+        color: #5da6d0;
+      }
+
+      .mobile-contact-btn {
+        margin-top: 40px;
+      }
+
+      .mobile-contact-btn button {
+        background-color: #d9d9d9;
+        color: #000;
+        font-weight: 800;
+        font-size: 18px;
+        padding: 14px 40px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: block;
+        margin: 0 auto;
+        margin-top: 45vh;
+      }
+
+      .mobile-contact-btn button:hover {
+        background-color: #bfbfbf;
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 30px;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .cardo {
+        font-family: "Cardo", serif;
+      }
+
+      /* ==== SECTION 1 : ABOUT US + OUR COMPANY ==== */
+      .section-top {
+        position: relative;
+        min-height: 100vh;
+        background: url(Assets/AboutUs/background\ About.jpg) center/cover
+          no-repeat;
+        padding: 120px 20px 200px;
+        text-align: center;
+      }
+
+      .section-top::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.8) 0%,
+          rgba(0, 0, 0, 0.8) 50%,
+          rgba(0, 0, 0, 0.9) 100%
+        );
+        z-index: 1;
+      }
+
+      .top-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .about-us {
+        background: rgba(18, 19, 20, 0.75);
+        backdrop-filter: blur(5px);
+        border-radius: 24px;
+        padding: 30px 40px;
+        max-width: 500px;
+        margin: 60px auto 0;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      .about-us h1 {
+        font-size: 3.5rem;
+        font-weight: 400;
+        margin-bottom: 8px;
+      }
+      .about-us p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      .our-company {
+        background: rgba(18, 19, 20, 0.75);
+        backdrop-filter: blur(5px);
+        border-radius: 24px;
+        padding: 30px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 800px;
+        margin: 60px auto 0;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+      .company-text h2 {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+      }
+      .company-text p {
+        font-size: 1rem;
+        color: #ccc;
+        margin-right: 30px;
+      }
+
+      .company-icon {
+        width: 150px;
+        height: 150px;
+        background: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: visible;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        flex-shrink: 0;
+      }
+
+      .company-icon img {
+        width: 200px;
+        height: auto;
+        object-fit: contain;
+      }
+
+      .fade-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 220px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      /* ==== SECTION 2 : GEMSTONE CARDS + DESCRIPTION ==== */
+      .section-bottom {
+        position: relative;
+        background: url("Assets/AboutUs/Background\ Gemstone.jpg") center/cover
+          no-repeat;
+        padding: 100px 20px 150px;
+        min-height: 100vh;
+      }
+
+      .section-bottom::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.95) 0%,
+          rgba(0, 0, 0, 0.85) 40%,
+          rgba(0, 0, 0, 0.85) 80%,
+          rgba(0, 0, 0, 0.95) 100%
+        );
+        z-index: 1;
+      }
+
+      .bottom-content {
+        position: relative;
+        z-index: 2;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      /* ========== GEMSTONE GRID ========== */
+      .gemstone-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 28px;
+        justify-items: center;
+        margin-bottom: 100px;
+      }
+
+      .gem-card {
+        background: rgba(18, 19, 20, 0.75);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        overflow: hidden;
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+        padding: 12px 12px 60px 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        transition: transform 0.3s ease;
+        position: relative;
+      }
+
+      .gem-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .gem-card img {
+        width: calc(100% - 24px);
+        height: 200px;
+        object-fit: cover;
+        border-radius: 20px;
+        margin: 12px auto;
+        display: block;
+      }
+
+      .gem-card h3 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin: 16px 0 8px;
+        padding: 0 16px;
+      }
+
+      .gem-card p {
+        font-size: 0.95rem;
+        color: #e0e0e0;
+        padding: 0 20px;
+        margin-bottom: 20px;
+        line-height: 1.5;
+        min-height: 48px;
+      }
+
+      /* TOMBOL READ MORE - POJOK KANAN BAWAH */
+      .read-more {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        background: white;
+        color: #000;
+        font-weight: 600;
+        font-size: 1.05rem;
+        padding: 6px 20px;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .read-more:hover {
+        background: #f0f0f0;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .gemstone-desc {
+        background: rgba(18, 19, 20, 0.65);
+        backdrop-filter: blur(5px);
+        border-radius: 28px;
+        padding: 50px 60px;
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        position: relative;
+        overflow: hidden;
+      }
+      .gemstone-desc h2 {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+      }
+      .gemstone-desc p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        max-width: 700px;
+        margin: 0 auto;
+        opacity: 0.95;
+      }
+
+      /* ===== FOOTER SECTION ===== */
+      footer {
+        background-color: #0d1220;
+        padding: 60px 80px 20px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+      }
+
+      .footer-left {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .footer-logo {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .footer-logo img {
+        width: 200px;
+        height: auto;
+      }
+
+      .footer-desc {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.6;
+        color: #ffffff;
+        margin: 20px 50px;
+      }
+
+      .footer-right {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        gap: 50px 120px;
+        align-items: start;
+      }
+
+      .footer-right ul {
+        list-style: none;
+      }
+
+      .footer-right li {
+        margin-bottom: 20px;
+      }
+
+      .footer-right a {
+        text-decoration: none;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 16px;
+        transition: color 0.3s ease;
+      }
+
+      .footer-right a:hover {
+        color: #5da6d0;
+      }
+
+      .contact-btn {
+        grid-column: span 2;
+        justify-self: end;
+        margin-top: 30px;
+      }
+
+      .contact-btn button {
+        background-color: #d9d9d9;
+        color: #000000;
+        font-weight: 800;
+        font-size: 22px;
+        border: none;
+        border-radius: 40px;
+        padding: 15px 60px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .contact-btn button:hover {
+        background-color: #bfbfbf;
+        transform: translateY(-2px);
+      }
+
+      .footer-divider {
+        border-top: 1px solid #ffffff;
+        margin-bottom: 15px;
+      }
+
+      .footer-bottom {
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-left: 65%;
+      }
+
+      /* ========== POPUP STYLING ========== */
+      .gem-popup-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      .gem-popup-overlay.active {
+        display: flex;
+      }
+
+      .gem-popup {
+        background: rgba(18, 19, 20, 0.75);
+        border-radius: 20px;
+        max-width: 900px;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        position: relative;
+      }
+
+      .popup-image {
+        flex: 1;
+        min-width: 300px;
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .popup-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .popup-content {
+        flex: 1.5;
+        padding: 40px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        color: white;
+        position: relative;
+      }
+
+      .popup-content h3 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #ffffff;
+      }
+
+      .popup-content p {
+        font-size: 15px;
+        line-height: 1.8;
+        color: #e0e0e0;
+        flex-grow: 1;
+      }
+
+      .popup-back-btn {
+        align-self: flex-end;
+        background-color: #ffffff;
+        color: #000;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 8px 24px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .popup-back-btn:hover {
+        background-color: #e0e0e0;
+        transform: translateY(-2px);
+      }
+
+      /* ========== RESPONSIVE ========== */
+
+      /* Tablet dan layar sedang */
+      @media (max-width: 768px) {
+        .gem-popup {
+          flex-direction: column;
+          max-width: 90%;
+        }
+        .popup-image {
+          margin: 15px;
+          min-width: auto;
+          height: 250px;
+        }
+        .popup-content {
+          padding: 25px 20px;
+        }
+        .popup-content h3 {
+          font-size: 24px;
+        }
+        .about-us h1 {
+          font-size: 2.5rem;
+        }
+        .gemstone-desc {
+          padding: 30px 20px;
+        }
+        .gemstone-desc h2 {
+          font-size: 1.8rem;
+        }
+        .gemstone-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .gem-card img {
+          height: 180px;
+        }
+        .gem-card {
+          padding-bottom: 60px;
+        }
+        .read-more {
+          right: 20px;
+          bottom: 20px;
+          padding: 8px 20px;
+          font-size: 0.9rem;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .nav-container .nav-links {
+          display: none;
+        }
+        nav {
+          padding: 15px 20px;
+        }
+        .footer-container {
+          flex-direction: column;
+          gap: 30px;
+        }
+        .footer-left {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .footer-desc {
+          margin: 20px 0;
+        }
+        .footer-right {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          width: 100%;
+        }
+        .contact-btn {
+          grid-column: 1;
+          justify-self: center;
+          margin-top: 20px;
+        }
+        .footer-bottom {
+          margin-left: 0;
+          text-align: center;
+        }
+      }
+
+      /* Mobile kecil */
+      @media (max-width: 480px) {
+        .read-more {
+          right: 15px;
+          bottom: 15px;
+          padding: 7px 16px;
+          font-size: 0.85rem;
+        }
+        .gem-card {
+          padding: 12px 12px 55px 12px;
+        }
+        .about-us h1 {
+          font-size: 2rem;
+        }
+        .about-us p {
+          font-size: 1rem;
+        }
+        .gemstone-desc h2 {
+          font-size: 1.5rem;
+        }
+        .gemstone-desc p {
+          font-size: 0.95rem;
+        }
+      }
+
+      /* ========== RESPONSIVE KHUSUS ≤425px ========== */
+      @media (max-width: 425px) {
+        /* Navbar adjustments */
+        nav {
+          padding: 12px 15px;
+        }
+
+        .logo {
+          width: 50px;
+          height: 50px;
+        }
+
+        .logo img {
+          width: 75px;
+        }
+
+        .hamburger {
+          width: 28px;
+          height: 20px;
+          display: flex;
+        }
+
+        .hamburger span {
+          height: 2.5px;
+        }
+
+        /* Mobile menu */
+        .mobile-nav-overlay {
+          width: 75%;
+          max-width: 280px;
+          padding: 80px 20px 30px;
+        }
+
+        .mobile-nav-overlay .nav-links {
+          gap: 22px;
+        }
+
+        .mobile-nav-overlay .nav-links a {
+          font-size: 17px;
+        }
+
+        .mobile-contact-btn {
+          margin-top: 40px;
+        }
+
+        .mobile-contact-btn button {
+          font-size: 16px;
+          padding: 12px 35px;
+        }
+
+        /* Section Top - About Us */
+        .section-top {
+          padding: 100px 15px 150px;
+        }
+
+        .about-us {
+          max-width: 70%;
+          padding: 20px 25px;
+          margin: 40px auto 0;
+          border-radius: 18px;
+        }
+
+        .about-us h1 {
+          font-size: 1.8rem;
+        }
+
+        .about-us p {
+          font-size: 0.9rem;
+        }
+
+        /* Our Company  */
+        .our-company {
+          padding: 20px;
+          margin: 40px 15px 0;
+          border-radius: 18px;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 15px;
+          text-align: left;
+        }
+
+        .company-text {
+          flex: 1;
+          padding-right: 10px;
+        }
+
+        .company-text h2 {
+          font-size: 1.3rem;
+          margin-bottom: 8px;
+        }
+
+        .company-text p {
+          font-size: 0.75rem;
+          line-height: 1.5;
+          margin-right: 0;
+        }
+
+        .company-icon {
+          width: 80px;
+          height: 80px;
+          flex-shrink: 0;
+        }
+
+        .company-icon img {
+          width: 120px;
+        }
+
+        /* Gemstone Section */
+        .section-bottom {
+          padding: 60px 15px 80px;
+        }
+
+        .gemstone-grid {
+          gap: 24px;
+          margin-bottom: 60px;
+        }
+
+        .gem-card {
+          max-width: 80%;
+          padding: 10px 10px 50px 10px;
+          border-radius: 18px;
+        }
+
+        .gem-card img {
+          width: 200px;
+          height: auto;
+          border-radius: 15px;
+          object-fit: cover;
+        }
+
+        .gem-card h3 {
+          font-size: 1.2rem;
+          margin: 12px 0 6px;
+        }
+
+        .gem-card p {
+          font-size: 0.85rem;
+          padding: 0 15px;
+          min-height: auto;
+        }
+
+        .read-more {
+          font-size: 0.8rem;
+          padding: 6px 14px;
+          bottom: 12px;
+          right: 105px;
+        }
+
+        .gemstone-desc {
+          padding: 25px 20px;
+          border-radius: 18px;
+        }
+
+        .gemstone-desc h2 {
+          font-size: 1.4rem;
+          margin-bottom: 15px;
+        }
+
+        .gemstone-desc p {
+          font-size: 0.85rem;
+          line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+          padding: 40px 20px 15px;
+        }
+
+        .footer-logo {
+          width: 80px;
+          height: 80px;
+        }
+
+        .footer-logo img {
+          width: 140px;
+        }
+
+        .footer-desc {
+          font-size: 12px;
+          margin: 15px 0;
+        }
+
+        .footer-right a {
+          font-size: 14px;
+        }
+
+        .footer-right li {
+          margin-bottom: 15px;
+        }
+
+        .contact-btn button {
+          font-size: 18px;
+          padding: 12px 40px;
+        }
+
+        .footer-bottom {
+          font-size: 11px;
+        }
+
+        /* Popup */
+        .gem-popup {
+          max-width: 80%;
+          margin: 10px;
+        }
+
+        .popup-image {
+          height: 200px;
+          margin: 12px;
+        }
+
+        .popup-content {
+          padding: 20px 15px;
+        }
+
+        .popup-content h3 {
+          font-size: 20px;
+          margin-bottom: 15px;
+        }
+
+        .popup-content p {
+          font-size: 13px;
+          line-height: 1.6;
+        }
+
+        .popup-back-btn {
+          font-size: 12px;
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header>
+      <nav>
+        <div class="nav-container">
+          <div class="logo">
+            <a href="index.html">
+              <img src="Assets/logo.png" alt="Logo" />
+            </a>
+          </div>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="GalleryRaw.html">Raw Gem</a></li>
+            <li><a href="GalleryRefine.html">Revine Gem</a></li>
+            <li><a href="AboutUs.html" class="active">About us</a></li>
+          </ul>
+          <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu Overlay -->
+      <div class="mobile-nav-overlay" id="mobileNav">
+        <div class="close-btn" id="closeBtn">&times;</div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="GalleryRaw.html">Raw Gem</a></li>
+          <li><a href="GalleryRefine.html">Revine Gem</a></li>
+          <li><a href="AboutUs.html" class="active">About us</a></li>
+        </ul>
+        <div class="mobile-contact-btn">
+          <button>Contact Us</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <section class="section-top">
+      <div class="top-content">
+        <div class="about-us">
+          <h1 class="cardo" style="font-weight: bold">About Us</h1>
+          <p>Anugrah Alam Indonesia</p>
+        </div>
+
+        <div class="our-company">
+          <div class="company-text">
+            <h2>Our Company</h2>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut nam
+              dignissimos ipsa voluptates aspernatur minus cupiditate molestias
+              quisquam magnam sapiente ex error voluptas et, exercitationem,
+              delectus distinctio architecto nemo numquam culpa dolores at
+              impedit alias! Quaerat, quas hic! Cumque at ex consequuntur
+              laborum quod eveniet itaque iste earum? Unde, voluptates.
+            </p>
+          </div>
+          <div class="company-icon">
+            <img src="Assets/logo.png" alt="Logo Perusahaan" />
+          </div>
+        </div>
+      </div>
+      <div class="fade-bottom"></div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section-bottom">
+      <div class="bottom-content">
+        <!-- GEMSTONE CARDS -->
+        <div class="gemstone-grid">
+          <div class="gem-card">
+            <img src="Assets/AboutUs/sub gem 1.jpg" alt="Gem" />
+            <h3>Amethyst</h3>
+            <p>
+              Kuarsa ungu yang menenangkan dan melindungi dari energi negatif.
+            </p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+
+          <div class="gem-card">
+            <img src="Assets/AboutUs/sub gem 2.jpg" alt="Gem" />
+            <h3>Sapphire</h3>
+            <p>
+              Batu kebijaksanaan dan kekayaan, dikenal sejak zaman kerajaan.
+            </p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+
+          <div class="gem-card">
+            <img src="Assets/AboutUs/sub gem 3.jpg" alt="Gem" />
+            <h3>Diamond</h3>
+            <p>Batu terkeras di dunia, simbol cinta abadi dan kekuatan.</p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+
+          <div class="gem-card">
+            <img src="Assets/AboutUs/sub gem 4.jpg" alt="Gem" />
+            <h3>Ruby</h3>
+            <p>Batu gairah dan vitalitas, berwarna merah menyala.</p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+
+          <div class="gem-card">
+            <img src="Assets/AboutUs/sub gem 1.jpg" alt="Gem" />
+            <h3>Emerald</h3>
+            <p>Batu harapan dan kelahiran kembali, hijau alami dari bumi.</p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+
+        <!-- Deskripsi Besar -->
+        <div class="gemstone-desc">
+          <h2>GemStone</h2>
+          <p>
+            Gemstone, atau batu permata, adalah mineral, batuan, atau bahan
+            organik yang terbentuk dari proses geologi dan memiliki nilai tinggi
+            karena keindahan, kelangkaan, dan ketahanannya.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-left">
+          <div class="footer-logo">
+            <img src="Assets/logoPutih.png" alt="Logo" />
+          </div>
+          <p class="footer-desc">Deskripsi mengenai perusahaan<br />Singkat</p>
+        </div>
+
+        <div class="footer-right">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="AboutUs.html">About Us</a></li>
+          </ul>
+          <ul>
+            <li><a href="GalleryRaw.html">Raw Gem</a></li>
+            <li><a href="GalleryRefine.html">Revine Gem</a></li>
+          </ul>
+
+          <div class="contact-btn">
+            <button>Contact Us</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        Anugrah alam nusantara. all rights reserved
+      </div>
+    </footer>
+
+    <!-- POPUP DESKRIPSI -->
+    <div id="gemPopup" class="gem-popup-overlay">
+      <div class="gem-popup">
+        <div class="popup-image">
+          <img id="popupImg" src="" alt="Gemstone" />
+        </div>
+        <div class="popup-content">
+          <h3 id="popupTitle">GemStone Name</h3>
+          <p id="popupDesc">
+            Deskripsi lengkap akan muncul di sini saat tombol Read More diklik.
+          </p>
+          <button id="popupBackBtn" class="popup-back-btn">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Hamburger Menu
+        const hamburger = document.getElementById("hamburger");
+        const mobileNav = document.getElementById("mobileNav");
+        const closeBtn = document.getElementById("closeBtn");
+
+        hamburger.addEventListener("click", function () {
+          hamburger.classList.toggle("active");
+          mobileNav.classList.toggle("active");
+        });
+
+        closeBtn.addEventListener("click", function () {
+          hamburger.classList.remove("active");
+          mobileNav.classList.remove("active");
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener("click", function (e) {
+          if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+            hamburger.classList.remove("active");
+            mobileNav.classList.remove("active");
+          }
+        });
+
+        const popupOverlay = document.getElementById("gemPopup");
+        const popupImg = document.getElementById("popupImg");
+        const popupTitle = document.getElementById("popupTitle");
+        const popupDesc = document.getElementById("popupDesc");
+        const popupBackBtn = document.getElementById("popupBackBtn");
+
+        const gemData = [
+          {
+            title: "Amethyst",
+            desc: "Amethyst adalah varietas kuarsa ungu yang dikenal karena sifat menenangkan dan pelindungnya. Batu ini sering digunakan dalam meditasi untuk meningkatkan intuisi dan kedamaian batin. Terbentuk di gua geode, warna ungu berasal dari radiasi alami dan jejak besi.",
+          },
+          {
+            title: "Sapphire",
+            desc: "Sapphire adalah batu permata korundum yang paling berharga setelah ruby. Warna biru khasnya berasal dari jejak titanium dan besi. Dalam sejarah, sapphire melambangkan kebijaksanaan, kesetiaan, dan perlindungan kerajaan. Kekerasan 9 pada skala Mohs menjadikannya ideal untuk perhiasan sehari-hari.",
+          },
+          {
+            title: "Diamond",
+            desc: "Diamond adalah bentuk karbon paling keras di alam, terbentuk di kedalaman 150-200 km di bawah mantel bumi. Tekanan dan panas ekstrem mengubah karbon menjadi kristal berlian. Kekerasan 10 pada skala Mohs menjadikannya simbol kekuatan abadi. Setiap berlian unik karena inklusi alami di dalamnya.",
+          },
+          {
+            title: "Ruby",
+            desc: "Ruby adalah varietas merah dari korundum, diwarnai oleh kromium. Batu ini melambangkan gairah, vitalitas, dan keberanian. Dalam budaya Asia, ruby dianggap sebagai 'raja permata'. Terbentuk di pegunungan marmer, ruby berkualitas tinggi sangat langka dan berharga.",
+          },
+          {
+            title: "Emerald",
+            desc: "Emerald adalah batu permata hijau dari mineral beril, diwarnai oleh kromium dan vanadium. Dikenal sebagai batu harapan dan kelahiran kembali. Terbentuk di batuan sedimen, emerald sering memiliki inklusi alami yang disebut 'jardin' (taman), menambah karakter uniknya.",
+          },
+        ];
+
+        document.querySelectorAll(".read-more").forEach((btn, index) => {
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const data = gemData[index];
+            if (!data) return;
+
+            popupImg.src = this.closest(".gem-card").querySelector("img").src;
+            popupTitle.textContent = data.title;
+            popupDesc.textContent = data.desc;
+
+            popupOverlay.classList.add("active");
+            document.body.style.overflow = "hidden";
+          });
+        });
+
+        popupBackBtn.addEventListener("click", closePopup);
+        popupOverlay.addEventListener("click", function (e) {
+          if (e.target === popupOverlay) closePopup();
+        });
+
+        function closePopup() {
+          popupOverlay.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && popupOverlay.classList.contains("active")) {
+            closePopup();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
